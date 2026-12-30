@@ -10,10 +10,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-debug-apk:
     name: Build Debug APK
     runs-on: ubuntu-latest
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
@@ -30,9 +35,11 @@ jobs:
 
       - name: Install Android API 37 platform
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" \
-            || sdkmanager "platform-tools" "platforms;android-37" "build-tools;36.0.0" \
+          set +o pipefail
+          yes | head -n 50 | timeout 60 sdkmanager --licenses >/dev/null 2>&1 || true
+          set -o pipefail
+          timeout 180 sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" \
+            || timeout 180 sdkmanager "platform-tools" "platforms;android-37" "build-tools;36.0.0" \
             || echo "Continuing; Gradle will resolve SDK packages if needed."
 
       - name: Prepare debug keystore
