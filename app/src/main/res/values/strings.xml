@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">VerdeClean</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_cleaner">Limpiar</string>
+    <string name="nav_control">Control</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Accessibility & Notification Services -->
+    <string name="accessibility_service_label">VerdeClean · Limpiador de caché</string>
+    <string name="accessibility_service_description">Automatiza de forma opcional el toque de \"Borrar caché\" dentro de Ajustes del sistema cuando inicias una limpieza de caché.</string>
+    <string name="notification_listener_label">VerdeClean · Detector de spam</string>
+
+    <!-- Common -->
+    <string name="action_scan_now">Escanear ahora</string>
+    <string name="action_scan_deep">Escaneo profundo</string>
+    <string name="action_clean_selected">Limpiar selección</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm_delete">Eliminar</string>
+    <string name="action_add_folder">Elegir carpeta</string>
+    <string name="action_protect">Proteger</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_save">Guardar</string>
+
+    <!-- Modules -->
+    <string name="module_corpse">Cadáveres</string>
+    <string name="module_system">Sistema</string>
+    <string name="module_duplicates">Duplicados</string>
+    <string name="module_cache">Caché y RAM</string>
+</resources>
